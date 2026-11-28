@@ -54,7 +54,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
-          # cuhk_scraper imports ddddocr/onnxruntime at module load, so the test
+          # cuhk_scraper imports onnxruntime at module load, so the test
           # run pulls the full dependency set — worth caching.
           cache-dependency-glob: uv.lock
 

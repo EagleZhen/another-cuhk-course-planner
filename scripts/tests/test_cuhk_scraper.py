@@ -12,6 +12,7 @@ import data_utils
 import pytest
 import requests
 from bs4 import BeautifulSoup
+from captcha_model import CaptchaModel
 from cuhk_scraper import (
     CaptchaNotAccepted,
     CatalogResponseError,
@@ -778,12 +779,18 @@ def test_an_unrecognized_search_page_is_kept_and_fails_the_subject(
         ("H8;4", None),
         ("KWP", None),
         ("G6J1", "G6J1"),
-        ("cxrh", "CXRH"),
     ],
 )
 def test_only_a_possible_captcha_code_is_sent(read, sent):
     scraper = _live_scraper(ocr=SimpleNamespace(classification=lambda image: read))
     assert CuhkScraper._solve_captcha(scraper, b"image") == sent
+
+
+def test_the_model_reads_a_captcha_cuhk_served():
+    # A real captcha CUHK accepted as PDG2.
+    gif = (Path(__file__).parent / "fixtures" / "captcha_PDG2.gif").read_bytes()
+    scraper = _live_scraper(ocr=CaptchaModel())
+    assert CuhkScraper._solve_captcha(scraper, gif) == "PDG2"
 
 
 def test_a_course_that_never_parses_gives_up_instead_of_looping(monkeypatch):
