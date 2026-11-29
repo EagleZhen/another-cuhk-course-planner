@@ -20,7 +20,7 @@ class CaptchaModel:
         contract = json.loads(self.session.get_modelmeta().custom_metadata_map["cuhk.contract"])
         self.alphabet: str = contract["alphabet"]
 
-    def classification(self, image_bytes: bytes) -> str:
+    def read(self, image_bytes: bytes) -> str:
         """The four characters in a captcha GIF."""
         with Image.open(BytesIO(image_bytes)) as image:
             rgb = np.asarray(image.convert("RGB"))[None]

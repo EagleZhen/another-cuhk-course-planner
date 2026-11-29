@@ -499,7 +499,7 @@ class CuhkScraper:
         log_path = self._setup_file_logging()
         self.error_pages_dir = os.path.join(ERROR_PAGES_DIR, Path(log_path).stem)
 
-        self.ocr = CaptchaModel()
+        self.captcha_model = CaptchaModel()
 
         # Network resilience settings
         self._request_timeout = (10, 30)  # (connect, read) timeouts in seconds
@@ -771,7 +771,7 @@ class CuhkScraper:
     def _solve_captcha(self, image_bytes: bytes) -> str | None:
         """Read the captcha, or None when the read cannot be a captcha code."""
         try:
-            text = self.ocr.classification(image_bytes)
+            text = self.captcha_model.read(image_bytes)
 
             if _CAPTCHA_CODE.fullmatch(text):
                 self.logger.info(f"OCR produced: {text} (awaiting server validation)")

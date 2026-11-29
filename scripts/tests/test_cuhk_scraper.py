@@ -666,7 +666,7 @@ def _subject_scraper(
     )
     reads = chain(reads, repeat(reads[-1]))
     pages = chain(pages, repeat(pages[-1]))
-    scraper.ocr = SimpleNamespace(classification=lambda image: next(reads))
+    scraper.captcha_model = SimpleNamespace(read=lambda image: next(reads))
 
     def request(method, url, data=None):
         if url.endswith("BuildCaptcha.aspx"):
@@ -688,8 +688,8 @@ def test_an_impossible_read_is_never_sent():
 
     # Unreadable reads still spend the captcha budget, so OCR that never reads stops.
     scraper = _subject_scraper(NO_RECORDS_PAGE, reads=("I5BN",))
-    read, tries = scraper.ocr.classification, []
-    scraper.ocr.classification = lambda image: tries.append(image) or read(image)
+    read, tries = scraper.captcha_model.read, []
+    scraper.captcha_model.read = lambda image: tries.append(image) or read(image)
     with pytest.raises(CaptchaNotAccepted):
         CuhkScraper.scrape_subject(scraper, "TEST")
     assert len(tries) == MAX_CAPTCHA_ATTEMPTS
@@ -782,14 +782,14 @@ def test_an_unrecognized_search_page_is_kept_and_fails_the_subject(
     ],
 )
 def test_only_a_possible_captcha_code_is_sent(read, sent):
-    scraper = _live_scraper(ocr=SimpleNamespace(classification=lambda image: read))
+    scraper = _live_scraper(captcha_model=SimpleNamespace(read=lambda image: read))
     assert CuhkScraper._solve_captcha(scraper, b"image") == sent
 
 
 def test_the_model_reads_a_captcha_cuhk_served():
     # A real captcha CUHK accepted as PDG2.
     gif = (Path(__file__).parent / "fixtures" / "captcha_PDG2.gif").read_bytes()
-    scraper = _live_scraper(ocr=CaptchaModel())
+    scraper = _live_scraper(captcha_model=CaptchaModel())
     assert CuhkScraper._solve_captcha(scraper, gif) == "PDG2"
 
 
