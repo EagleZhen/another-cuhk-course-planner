@@ -10,10 +10,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, NoReturn
 
-import ddddocr
-import onnxruntime
 import requests
 from bs4 import BeautifulSoup, Tag
+from captcha_model import CaptchaModel
 from data_utils import (
     NO_TERMS_DIR,
     SCHEMA_VERSION,
@@ -62,8 +61,8 @@ class ScrapingConfig:
     # Seconds between every request, retries included. Production uses 0.8; going much lower invites hardening (tougher captcha, a WAF) that breaks this scraper permanently — nobody wins. Rationale: "Request Pacing" in docs/data-pipeline.md.
     request_delay: float = 1.0
     max_subject_attempts: int = 5
-    # Wrong reads are routine and cost only a new captcha. This many in a row means the
-    # OCR can no longer read it, so the run stops.
+    # A wrong read costs only a new captcha. This many in a row means the model can no
+    # longer read it, so the run stops.
     max_captcha_attempts: int = 20
     # Transient corruption clears on the next attempt; this many identical parse failures
     # means the page shape changed and no amount of retrying will parse it.
@@ -500,9 +499,7 @@ class CuhkScraper:
         log_path = self._setup_file_logging()
         self.error_pages_dir = os.path.join(ERROR_PAGES_DIR, Path(log_path).stem)
 
-        # Suppress ONNX warnings
-        onnxruntime.set_default_logger_severity(3)
-        self.ocr = ddddocr.DdddOcr()
+        self.captcha_model = CaptchaModel()
 
         # Network resilience settings
         self._request_timeout = (10, 30)  # (connect, read) timeouts in seconds
@@ -772,11 +769,9 @@ class CuhkScraper:
                 )
 
     def _solve_captcha(self, image_bytes: bytes) -> str | None:
-        """Solve captcha using ddddocr"""
+        """Read the captcha, or None when the read cannot be a captcha code."""
         try:
-            # ddddocr.classification() returns a string, but type checker doesn't know this
-            raw_result = self.ocr.classification(image_bytes)
-            text = str(raw_result).strip().upper()
+            text = self.captcha_model.read(image_bytes)
 
             if _CAPTCHA_CODE.fullmatch(text):
                 self.logger.info(f"OCR produced: {text} (awaiting server validation)")

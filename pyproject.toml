@@ -13,10 +13,12 @@ classifiers = [
 dependencies = [
     "beautifulsoup4>=4.14.2",
     "markdownify>=1.2.0",
-    "ddddocr>=1.5.6",
     "requests>=2.33.0",
     "tzdata>=2025.2",
     "pyperclip>=1.11.0",
+    "numpy>=2.0.2",
+    "onnxruntime>=1.32.0",
+    "pillow>=13.0.0",
 ]
 
 [tool.uv]

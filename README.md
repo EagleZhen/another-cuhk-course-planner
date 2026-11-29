@@ -61,7 +61,7 @@ See [docs/README.md](docs/README.md) for the documentation map.
 
 ## Tech Stack
 
-- **Scraper:** Python, requests, BeautifulSoup, ddddocr
+- **Scraper:** Python, requests, BeautifulSoup, ONNX Runtime
 - **Web:** Next.js, React, TypeScript, Tailwind CSS, Zod
 
 ---

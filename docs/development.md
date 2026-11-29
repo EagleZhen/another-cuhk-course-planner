@@ -33,7 +33,7 @@ For normal UI development, you usually only need existing published data and `np
 
 ## Prerequisites
 
-- Python 3.12, the only version allowed and tested. `ddddocr` pulls `onnxruntime`, which publishes no source distribution, so unlisted versions fail to install rather than degrade.
+- Python 3.12, the only version allowed and tested. `onnxruntime` publishes no source distribution, so unlisted versions fail to install rather than degrade.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - Node.js matching `web/.nvmrc` (the version Cloudflare Pages actually builds with; `engines.node` agrees but isn't enforced), and npm. Version managers that read `.nvmrc` (`nvm`, `fnm`) can switch automatically.
 
