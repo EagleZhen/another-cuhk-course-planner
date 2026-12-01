@@ -9,7 +9,7 @@ Each fact about an issue has one home:
 | What must happen first | "Blocked by" and sub-issues     |
 | How much it matters    | Priority in the private project |
 
-Titles are plain, with no `[scope]` prefix.
+Titles are plain sentence case, with code names in backticks and no `[scope]` prefix.
 
 ## Types
 
