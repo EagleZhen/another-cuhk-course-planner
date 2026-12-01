@@ -8,7 +8,7 @@ Use Conventional Commit titles with a small, project-specific set of types and s
 
 The scope is optional. Add `!` before `:` for a breaking change.
 
-Reference an issue with a `Refs: #N` trailer; it shows up on the issue timeline. Use `Closes #N` only when the commit really closes it — GitHub acts on that at merge.
+Reference issues in the PR, not in each commit (see [Pull Requests](#pull-requests)). A commit pushed straight to `main` carries its own `Refs: #N` or `Closes #N`.
 
 ## Types
 
@@ -67,3 +67,11 @@ ci: add Dependabot version updates
 docs(calendar): explain ICS undo semantics
 chore(format): apply repository formatting
 ```
+
+## Pull Requests
+
+PRs are squash-merged, so the PR title becomes the commit title on `main` and follows the rules above.
+
+End the body with `Closes #N` when merging finishes the issue, or `Refs: #N` when it stays open. Above it, add a few lines on what changes for users only when the commits don't explain it.
+
+Don't add labels to PRs; the title already says type and scope. Dependabot adds `dependencies` on its own.
