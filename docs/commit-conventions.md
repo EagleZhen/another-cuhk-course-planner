@@ -74,4 +74,4 @@ PRs are squash-merged, so the PR title becomes the commit title on `main` and fo
 
 Leave the body empty when the commits explain the change. Otherwise write a few lines on what changes for users, then `Closes #N` or `Refs: #N`.
 
-Don't label PRs; the title already says type and scope.
+Don't add labels to PRs; the title already says type and scope. Dependabot adds `dependencies` on its own.

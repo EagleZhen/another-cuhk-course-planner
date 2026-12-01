@@ -6,25 +6,26 @@ Each fact about an issue has one home:
 | ---------------------- | ------------------------------- |
 | Kind of work           | Issue type                      |
 | Part of the app        | Scope label                     |
-| What must happen first | "Blocked by" and sub-issues     |
+| What must happen first | "Blocked by"                    |
+| Parts of a larger task | Sub-issues                      |
 | How much it matters    | Priority in the private project |
 
 Titles are plain sentence case, with code names in backticks and no `[scope]` prefix.
 
 ## Types
 
-Pick by the commit that will close it:
+Pick by the work the issue describes:
 
-| Type     | Meaning                                | Closing commit                |
-| -------- | -------------------------------------- | ----------------------------- |
-| Bug      | Something is wrong, visual defects too | `fix`                         |
-| Feature  | The app does something new             | `feat`                        |
-| Polish   | Same behavior, looks or feels better   | `style`                       |
-| Refactor | Same behavior, cleaner code            | `refactor`                    |
-| Chore    | Maintenance, docs, tests, tooling      | `chore`, `docs`, `test`, `ci` |
+| Type     | Meaning                                    | Usual commit                           |
+| -------- | ------------------------------------------ | -------------------------------------- |
+| Bug      | Something is wrong, visual defects too     | `fix`                                  |
+| Feature  | The app does something new                 | `feat`                                 |
+| Polish   | Same behavior, looks, feels or runs better | `style`, `perf`                        |
+| Refactor | Same behavior, cleaner code                | `refactor`                             |
+| Chore    | Maintenance, docs, tests, tooling          | `chore`, `docs`, `test`, `build`, `ci` |
 
 Real data the app mishandles, however rare, is a Bug; put the sample (course code, screenshot, error report) in the body.
 
 ## Labels
 
-Name scope labels exactly as the scopes in [commit-conventions.md](commit-conventions.md). Pick the narrowest; omit when cross-cutting.
+Name scope labels exactly as the scopes in [commit-conventions.md](commit-conventions.md). Pick the narrowest; omit when cross-cutting. Create the label the first time a scope needs one.
