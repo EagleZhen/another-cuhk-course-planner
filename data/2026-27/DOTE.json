@@ -1311,7 +1311,7 @@
               ],
               "availability": {
                 "capacity": "70",
-                "enrolled": "73",
+                "enrolled": "72",
                 "waitlist_capacity": "999",
                 "waitlist_total": "0",
                 "available_seats": "0",
@@ -1481,10 +1481,10 @@
               ],
               "availability": {
                 "capacity": "70",
-                "enrolled": "68",
+                "enrolled": "67",
                 "waitlist_capacity": "999",
                 "waitlist_total": "2",
-                "available_seats": "2",
+                "available_seats": "3",
                 "status": "Open"
               },
               "class_attributes": "English only",
@@ -2889,10 +2889,10 @@
               ],
               "availability": {
                 "capacity": "45",
-                "enrolled": "35",
+                "enrolled": "34",
                 "waitlist_capacity": "999",
                 "waitlist_total": "0",
-                "available_seats": "10",
+                "available_seats": "11",
                 "status": "Open"
               },
               "class_attributes": "English only",
@@ -6854,7 +6854,7 @@
                   "time": "Mo 6:45PM - 9:30PM",
                   "location": "Town Centre Emerald Room",
                   "instructor": "Professor CHARM Ka Ieong",
-                  "dates": "7/12, 14/12, 21/12, 28/12, 4/1, 11/1, 18/1, 25/1"
+                  "dates": "7/12, 14/12"
                 },
                 {
                   "time": "Mo 6:45PM - 9:30PM",
@@ -6867,6 +6867,12 @@
                   "location": "Town Centre Diamond Room",
                   "instructor": "Professor CHARM Ka Ieong",
                   "dates": "1/2"
+                },
+                {
+                  "time": "Mo 6:45PM - 9:30PM",
+                  "location": "Town Centre Emerald Room",
+                  "instructor": "Professor CHARM Ka Ieong",
+                  "dates": "28/12, 4/1, 11/1, 18/1, 25/1"
                 }
               ],
               "availability": {
@@ -8155,7 +8161,7 @@
                   "time": "Sa 9:30AM - 12:15PM",
                   "location": "Yasumoto Int'l Acad Park LT8",
                   "instructor": "Professor JIN Qianran",
-                  "dates": "5/12"
+                  "dates": "7/11, 14/11, 21/11"
                 },
                 {
                   "time": "Sa 1:30PM - 4:15PM",
@@ -8323,7 +8329,7 @@
                   "time": "We 9:30AM - 12:15PM",
                   "location": "Cheng Yu Tung Building 410",
                   "instructor": "Professor LI Yu Ze",
-                  "dates": "24/2, 3/3"
+                  "dates": "24/2"
                 },
                 {
                   "time": "We 9:30AM - 12:15PM",
@@ -8426,6 +8432,18 @@
                   "location": "Cheng Yu Tung Building 409",
                   "instructor": "Professor LI Yu Ze",
                   "dates": "16/2, 23/2, 2/3"
+                },
+                {
+                  "time": "Tu 2:30PM - 5:15PM",
+                  "location": "Cheng Yu Tung Building 409",
+                  "instructor": "Professor LI Yu Ze",
+                  "dates": "8/12, 15/12, 22/12, 29/12, 5/1, 12/1, 19/1, 26/1, 2/2"
+                },
+                {
+                  "time": "Tu 2:30PM - 5:15PM",
+                  "location": "Cheng Yu Tung Building 409",
+                  "instructor": "Professor LI Yu Ze",
+                  "dates": "16/2, 23/2"
                 }
               ],
               "availability": {
