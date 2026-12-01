@@ -1,0 +1,30 @@
+# Issue Conventions
+
+Each fact about an issue has one home:
+
+| Fact                   | Home                            |
+| ---------------------- | ------------------------------- |
+| Kind of work           | Issue type                      |
+| Part of the app        | Scope label                     |
+| What must happen first | "Blocked by" and sub-issues     |
+| How much it matters    | Priority in the private project |
+
+Titles are plain, with no `[scope]` prefix.
+
+## Types
+
+Pick by the commit that will close it:
+
+| Type     | Meaning                                | Closing commit                |
+| -------- | -------------------------------------- | ----------------------------- |
+| Bug      | Something is wrong, visual defects too | `fix`                         |
+| Feature  | The app does something new             | `feat`                        |
+| Polish   | Same behavior, looks or feels better   | `style`                       |
+| Refactor | Same behavior, cleaner code            | `refactor`                    |
+| Chore    | Maintenance, docs, tests, tooling      | `chore`, `docs`, `test`, `ci` |
+
+Real data the app mishandles, however rare, is a Bug; put the sample (course code, screenshot, error report) in the body.
+
+## Labels
+
+Name scope labels exactly as the scopes in [commit-conventions.md](commit-conventions.md). Pick the narrowest; omit when cross-cutting.

@@ -12,6 +12,7 @@ Next.js recreates `web/AGENTS.md` with this warning, and a `web/CLAUDE.md` point
 - `docs/README.md`: documentation map (start here for project docs)
 - `docs/design.md`: read before changing UI primitives or interaction styling
 - `docs/commit-conventions.md`: required types and scopes; read before proposing or creating a commit title
+- `docs/issue-conventions.md`: issue types and labels; read before filing or editing an issue
 
 ## Working Style
 

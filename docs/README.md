@@ -6,6 +6,7 @@ This directory keeps project notes for maintainers and agents. The goal is clear
 
 - [development.md](development.md): local setup, commands, checks, and env vars
 - [commit-conventions.md](commit-conventions.md): commit title types, scopes, and examples
+- [issue-conventions.md](issue-conventions.md): issue types and labels
 - [architecture.md](architecture.md): current system shape and key invariants
 - [design.md](design.md): UI control structure, interaction principles, and design rationale
 - [data-pipeline.md](data-pipeline.md): scraping, publishing, validation, logs, and data files
