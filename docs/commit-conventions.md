@@ -67,3 +67,11 @@ ci: add Dependabot version updates
 docs(calendar): explain ICS undo semantics
 chore(format): apply repository formatting
 ```
+
+## Pull Requests
+
+PRs are squash-merged, so the PR title becomes the commit title on `main` and follows the rules above.
+
+Leave the body empty when the commits explain the change. Otherwise write a few lines on what changes for users, then `Closes #N` or `Refs: #N`.
+
+Don't label PRs; the title already says type and scope.
