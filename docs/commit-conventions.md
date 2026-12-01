@@ -8,7 +8,7 @@ Use Conventional Commit titles with a small, project-specific set of types and s
 
 The scope is optional. Add `!` before `:` for a breaking change.
 
-Reference issues in the PR, not in each commit (see [Pull Requests](#pull-requests)). A commit pushed straight to `main` carries its own.
+Reference issues in the PR, not in each commit (see [Pull Requests](#pull-requests)). A commit pushed straight to `main` carries its own `Refs: #N` or `Closes #N`.
 
 ## Types
 
