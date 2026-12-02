@@ -1710,11 +1710,11 @@
               ],
               "availability": {
                 "capacity": "70",
-                "enrolled": "70",
+                "enrolled": "69",
                 "waitlist_capacity": "999",
                 "waitlist_total": "0",
-                "available_seats": "0",
-                "status": "Wait List"
+                "available_seats": "1",
+                "status": "Open"
               },
               "class_attributes": "English only",
               "enrollment_requirement": "Prerequisite: HTMG1010 or MGNT1010 or 1020."
@@ -4941,7 +4941,7 @@
                 },
                 {
                   "time": "Fr 1:30PM - 4:15PM",
-                  "location": "TBA",
+                  "location": "Yasumoto Int'l Acad Park 403",
                   "instructor": "Mr. CHENG Hak Kim Kenneth",
                   "dates": "29/1"
                 },
@@ -6397,10 +6397,10 @@
                   "dates": "22/12"
                 },
                 {
-                  "time": "Th 9:30AM - 12:15PM",
-                  "location": "Cheng Yu Tung Building LT4",
+                  "time": "Sa 9:30AM - 12:15PM",
+                  "location": "TBA",
                   "instructor": "Professor GAO Xiangyu",
-                  "dates": "4/2"
+                  "dates": "13/2"
                 },
                 {
                   "time": "Th 9:30AM - 12:15PM",
@@ -6556,7 +6556,13 @@
                   "time": "Tu 6:30PM - 9:15PM",
                   "location": "Cheng Yu Tung Building LT4",
                   "instructor": "Professor CHEN Hongfan",
-                  "dates": "16/2, 23/2, 2/3"
+                  "dates": "16/2, 23/2"
+                },
+                {
+                  "time": "We 6:30PM - 9:15PM",
+                  "location": "Cheng Yu Tung Building LT5",
+                  "instructor": "Professor CHEN Hongfan",
+                  "dates": "3/3"
                 }
               ],
               "availability": {
@@ -6873,6 +6879,12 @@
                   "location": "Town Centre Emerald Room",
                   "instructor": "Professor CHARM Ka Ieong",
                   "dates": "28/12, 4/1, 11/1, 18/1, 25/1"
+                },
+                {
+                  "time": "Sa 9:30AM - 12:15PM",
+                  "location": "Cheng Yu Tung Building 209B",
+                  "instructor": "Professor CHARM Ka Ieong",
+                  "dates": "6/3"
                 }
               ],
               "availability": {
@@ -6963,6 +6975,12 @@
                   "location": "Cheng Yu Tung Building 209A",
                   "instructor": "Professor WU Jing",
                   "dates": "25/5"
+                },
+                {
+                  "time": "Mo 2:30PM - 5:15PM",
+                  "location": "Cheng Yu Tung Building 209A",
+                  "instructor": "Professor WU Jing",
+                  "dates": "22/3"
                 }
               ],
               "availability": {
@@ -7217,7 +7235,7 @@
                   "time": "Th 2:30PM - 5:15PM",
                   "location": "Cheng Yu Tung Building 410",
                   "instructor": "Professor LIAO Ming",
-                  "dates": "7/1, 14/1, 21/1, 28/1, 4/2"
+                  "dates": "7/1, 14/1, 21/1, 28/1"
                 },
                 {
                   "time": "Th 2:30PM - 5:15PM",
@@ -7229,7 +7247,13 @@
                   "time": "Fr 2:30PM - 5:15PM",
                   "location": "Yasumoto Int'l Acad Park LT2",
                   "instructor": "Professor LIAO Ming",
-                  "dates": "22/1"
+                  "dates": "15/1"
+                },
+                {
+                  "time": "Fr 2:30PM - 5:15PM",
+                  "location": "TBA",
+                  "instructor": "Professor LIAO Ming",
+                  "dates": "12/2"
                 }
               ],
               "availability": {
@@ -7256,7 +7280,7 @@
                   "time": "Th 6:30PM - 9:15PM",
                   "location": "Cheng Yu Tung Building 410",
                   "instructor": "Professor LIAO Ming",
-                  "dates": "7/1, 14/1, 21/1, 28/1, 4/2"
+                  "dates": "7/1, 14/1, 21/1, 28/1"
                 },
                 {
                   "time": "Th 6:30PM - 9:15PM",
@@ -7268,7 +7292,13 @@
                   "time": "Fr 2:30PM - 5:15PM",
                   "location": "Yasumoto Int'l Acad Park LT2",
                   "instructor": "Professor LIAO Ming",
-                  "dates": "22/1"
+                  "dates": "15/1"
+                },
+                {
+                  "time": "Fr 2:30PM - 5:15PM",
+                  "location": "TBA",
+                  "instructor": "Professor LIAO Ming",
+                  "dates": "12/2"
                 }
               ],
               "availability": {
@@ -7764,7 +7794,13 @@
                   "time": "Tu 2:30PM - 5:15PM",
                   "location": "Cheng Yu Tung Building 410",
                   "instructor": "Professor ZHANG Dongcheng",
-                  "dates": "16/2, 23/2, 2/3"
+                  "dates": "16/2"
+                },
+                {
+                  "time": "Fr 6:30PM - 9:15PM",
+                  "location": "TBA",
+                  "instructor": "Professor ZHANG Dongcheng",
+                  "dates": "26/2, 5/3"
                 }
               ],
               "availability": {
@@ -8189,9 +8225,9 @@
                 },
                 {
                   "time": "Sa 9:30AM - 12:15PM",
-                  "location": "Yasumoto Int'l Acad Park LT8",
+                  "location": "Wu Ho Man Yuen Bldg 406",
                   "instructor": "Professor JIN Qianran",
-                  "dates": "7/11, 14/11, 21/11"
+                  "dates": "5/12"
                 }
               ],
               "availability": {
@@ -8336,6 +8372,12 @@
                   "location": "Esther Lee Bldg LT2",
                   "instructor": "Professor LI Yu Ze",
                   "dates": "17/2"
+                },
+                {
+                  "time": "Th 10:00AM - 1:00PM",
+                  "location": "TBA",
+                  "instructor": "Professor LI Yu Ze",
+                  "dates": "4/3"
                 }
               ],
               "availability": {
@@ -8389,10 +8431,10 @@
                   "dates": "13/1"
                 },
                 {
-                  "time": "We 2:30PM - 5:15PM",
-                  "location": "TBA",
+                  "time": "Fr 2:30PM - 5:15PM",
+                  "location": "Cheng Yu Tung Building LT5",
                   "instructor": "Professor LI Yu Ze",
-                  "dates": "27/1"
+                  "dates": "29/1"
                 },
                 {
                   "time": "We 9:30AM - 12:15PM",
@@ -8401,10 +8443,10 @@
                   "dates": "17/2"
                 },
                 {
-                  "time": "We 2:30PM - 5:15PM",
-                  "location": "Lee Shau Kee Archi Bldg 211",
+                  "time": "Th 10:00AM - 1:00PM",
+                  "location": "TBA",
                   "instructor": "Professor LI Yu Ze",
-                  "dates": "3/3"
+                  "dates": "4/3"
                 }
               ],
               "availability": {
@@ -8431,19 +8473,13 @@
                   "time": "Tu 2:30PM - 5:15PM",
                   "location": "Cheng Yu Tung Building 409",
                   "instructor": "Professor LI Yu Ze",
-                  "dates": "16/2, 23/2, 2/3"
-                },
-                {
-                  "time": "Tu 2:30PM - 5:15PM",
-                  "location": "Cheng Yu Tung Building 409",
-                  "instructor": "Professor LI Yu Ze",
-                  "dates": "8/12, 15/12, 22/12, 29/12, 5/1, 12/1, 19/1, 26/1, 2/2"
-                },
-                {
-                  "time": "Tu 2:30PM - 5:15PM",
-                  "location": "Cheng Yu Tung Building 409",
-                  "instructor": "Professor LI Yu Ze",
                   "dates": "16/2, 23/2"
+                },
+                {
+                  "time": "Th 10:00AM - 1:00PM",
+                  "location": "TBA",
+                  "instructor": "Professor LI Yu Ze",
+                  "dates": "4/3"
                 }
               ],
               "availability": {

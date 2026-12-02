@@ -3,7 +3,7 @@
     "schema_version": 3,
     "subject": "ITAL",
     "subject_title": "Italian",
-    "total_courses": 2
+    "total_courses": 1
   },
   "courses": [
     {
@@ -127,68 +127,6 @@
         "Essay test or exam": "50",
         "Others": "5",
         "Presentation": "20"
-      }
-    },
-    {
-      "subject": "ITAL",
-      "course_code": "2000",
-      "title": "Italian II",
-      "credits": "3.00",
-      "terms": [
-        {
-          "term_code": "2430",
-          "term_name": "2026-27 Term 2",
-          "schedule": [
-            {
-              "section": "-C01-CLW (7183)",
-              "meetings": [
-                {
-                  "time": "Th 2:30PM - 5:15PM",
-                  "location": "Wong Foo Yuan Bldg 401",
-                  "instructor": "Dr. Beatrice DE MAGISTRIS",
-                  "dates": "14/1, 21/1, 28/1, 4/2"
-                },
-                {
-                  "time": "Th 2:30PM - 5:15PM",
-                  "location": "Wong Foo Yuan Bldg 401",
-                  "instructor": "Dr. Beatrice DE MAGISTRIS",
-                  "dates": "18/2, 25/2, 4/3"
-                },
-                {
-                  "time": "Th 2:30PM - 5:15PM",
-                  "location": "Wong Foo Yuan Bldg 401",
-                  "instructor": "Dr. Beatrice DE MAGISTRIS",
-                  "dates": "18/3, 25/3, 1/4, 8/4, 15/4, 22/4"
-                }
-              ],
-              "availability": {
-                "capacity": "28",
-                "enrolled": "3",
-                "waitlist_capacity": "999",
-                "waitlist_total": "0",
-                "available_seats": "25",
-                "status": "Open"
-              },
-              "class_attributes": "Italian and English",
-              "enrollment_requirement": ""
-            }
-          ]
-        }
-      ],
-      "description": "Building on the knowledge acquired in ITAL1000, this course aims to further develop students’ ability to communicate in Italian in various everyday situations. It also seeks to give students a taste of Italian culture and invites them to explore cultural differences. Through intensive practice students will develop more confidence in interacting in Italian while further expanding and solidifying their understanding of the basic grammar and pronunciation patterns.",
-      "enrollment_requirement": "1. Not for students who have taken ITAL2001,2050,3000,3001,3002,3050 or 3051 \n2. Prerequisite: ITAL1000",
-      "course_attributes": "",
-      "academic_career": "Undergraduate",
-      "grading_basis": "Graded",
-      "component": "Classwork\nInteractive Tutorial",
-      "campus": "Main Campus",
-      "academic_group": "Dept of Linguistics & Mod Lang",
-      "academic_org": "Dept of Linguistics & Mod Lang",
-      "learning_outcomes": "The students at the end of the course will have enforced the correct pronunciation, getting much more familiar with its different features. They will be able to lead a conversation about practical common situations, such as asking for and giving directions, talking about family members and about past events, getting and giving recommendations, etc. The same skills will be developed for the written language (reading and writing), and the course will also continue to transmit to the learners a good knowledge of the Italian culture, and a good of the country and its lifestyle.",
-      "assessment_types": {
-        "Essay test or exam": "70",
-        "Others": "15",
-        "Presentation": "15"
       }
     }
   ]
