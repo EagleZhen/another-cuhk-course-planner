@@ -3,7 +3,7 @@
     "schema_version": 3,
     "subject": "FTEC",
     "subject_title": "Financial Technology",
-    "total_courses": 26
+    "total_courses": 27
   },
   "courses": [
     {
@@ -2091,6 +2091,69 @@
       "assessment_types": {
         "Examination": "30",
         "Presentation": "70"
+      }
+    },
+    {
+      "subject": "FTEC",
+      "course_code": "5560",
+      "title": "Topics in Financial Technology Innovations",
+      "credits": "3.00",
+      "terms": [
+        {
+          "term_code": "2430",
+          "term_name": "2026-27 Term 2",
+          "schedule": [
+            {
+              "section": "--LEC (10167)",
+              "meetings": [
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "11/1, 18/1, 25/1, 1/2"
+                },
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "15/2, 22/2, 1/3, 8/3, 15/3, 22/3"
+                },
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "12/4, 19/4, 26/4"
+                }
+              ],
+              "availability": {
+                "capacity": "80",
+                "enrolled": "0",
+                "waitlist_capacity": "0",
+                "waitlist_total": "0",
+                "available_seats": "80",
+                "status": "Open"
+              },
+              "class_attributes": "English only",
+              "enrollment_requirement": ""
+            }
+          ]
+        }
+      ],
+      "description": "This course aims to provide students with the views of global, and in particular China and HK FinTech innovation landscape, including virtual banking and other business model innovation, associated opportunities and challenges. It covers topics including digital lending, digital payment, big data analysis application, FinTech partnership & incubation, Open API, digital product propositions, organizational design to support innovation. This is relevant for students who are interested to work in innovation-related departments in traditional institutions, FinTechs or intend to initiate a start-up. The course also covers the latest development in financial technology innovations and offers case studies.",
+      "enrollment_requirement": "For students in MSc Financial Technology; or For students in PgD Financial Technology",
+      "course_attributes": "",
+      "academic_career": "Postgraduate - Taught",
+      "grading_basis": "Graded",
+      "component": "Lecture",
+      "campus": "Main Campus",
+      "academic_group": "Div of Engineering",
+      "academic_org": "Div of Engineering",
+      "learning_outcomes": "At the end of the course of studies, students will have acquired the ability to\n1. outline the essence of FinTech innovation and different business model applications across myriad markets globally;\n2. understand towards the differences between virtual banking and traditional banking, FinTech and virtual banking, and the technological applications in different markets;\n3. design different virtual banking products with industry experts sharing first-hand experience and form good understanding on the regulatory and technological implications regarding virtual banking in global landscape; and\n4. create and spur innovation in different organizations.",
+      "assessment_types": {
+        "Attendance": "7",
+        "Essays": "35",
+        "Presentation": "50",
+        "Participation": "8"
       }
     },
     {

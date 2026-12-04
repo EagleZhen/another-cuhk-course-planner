@@ -3,7 +3,7 @@
     "schema_version": 3,
     "subject": "THEO",
     "subject_title": "Theology",
-    "total_courses": 89
+    "total_courses": 90
   },
   "courses": [
     {
@@ -1662,10 +1662,10 @@
               ],
               "availability": {
                 "capacity": "30",
-                "enrolled": "1",
+                "enrolled": "2",
                 "waitlist_capacity": "0",
                 "waitlist_total": "0",
-                "available_seats": "29",
+                "available_seats": "28",
                 "status": "Open"
               },
               "class_attributes": "Cantonese and English",
@@ -3099,10 +3099,10 @@
               ],
               "availability": {
                 "capacity": "40",
-                "enrolled": "8",
+                "enrolled": "9",
                 "waitlist_capacity": "0",
                 "waitlist_total": "0",
-                "available_seats": "32",
+                "available_seats": "31",
                 "status": "Open"
               },
               "class_attributes": "Cantonese and English",
@@ -5550,6 +5550,56 @@
       "assessment_types": {
         "Essays": "50",
         "Participation": "50"
+      }
+    },
+    {
+      "subject": "THEO",
+      "course_code": "5960",
+      "title": "Special Topics on Christian Education I",
+      "credits": "3.00",
+      "terms": [
+        {
+          "term_code": "2450",
+          "term_name": "2026-27 Summer Session",
+          "schedule": [
+            {
+              "section": "--LEC (1204)",
+              "meetings": [
+                {
+                  "time": "TBA",
+                  "location": "TBA",
+                  "instructor": "Professor Tobias BRANDNER",
+                  "dates": "17/05/2027 - 28/06/2027"
+                }
+              ],
+              "availability": {
+                "capacity": "20",
+                "enrolled": "0",
+                "waitlist_capacity": "0",
+                "waitlist_total": "0",
+                "available_seats": "20",
+                "status": "Open"
+              },
+              "class_attributes": "English only",
+              "enrollment_requirement": ""
+            }
+          ]
+        }
+      ],
+      "description": "This course covers the study of topics and issues related to Christian Education, such as Church Schools' Administration, Religious Education and Christian Education, etc. Students are allowed to take these courses for more than once.",
+      "enrollment_requirement": "For students in Master of Divinity or MA Christian Studies or MA Theological Studies",
+      "course_attributes": "",
+      "academic_career": "Postgraduate - Taught",
+      "grading_basis": "Graded",
+      "component": "Lecture",
+      "campus": "Main Campus",
+      "academic_group": "Div of Theology",
+      "academic_org": "Div of Theology",
+      "learning_outcomes": "By the end of the course, students are expected to demonstrate their knowledge of the selected topics and issues related to Christian Education. Additionally, they shall be able to develop the ability to critically reflect and evaluate, from various angles, on those topics and issues. Furthermore, students are also expected to show their abilities to carry out independent research on the topics in accordance of the course selected issues.",
+      "assessment_types": {
+        "Essays": "40",
+        "Homework or assignment": "30",
+        "Report": "30"
       }
     },
     {

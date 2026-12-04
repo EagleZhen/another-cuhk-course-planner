@@ -3,7 +3,7 @@
     "schema_version": 3,
     "subject": "FTEC",
     "subject_title": "Financial Technology",
-    "total_courses": 26
+    "total_courses": 27
   },
   "courses": [
     {
@@ -2156,6 +2156,73 @@
       "feedback_evaluation": "1. Formal Course and Teaching Evaluation\n2. Informal feedback to instructor and/or teaching assistant",
       "required_readings": "Course notes will be provided by the instructor.",
       "recommended_readings": "Course notes will be provided by the instructor."
+    },
+    {
+      "subject": "FTEC",
+      "course_code": "5560",
+      "title": "Topics in Financial Technology Innovations",
+      "credits": "3.00",
+      "terms": [
+        {
+          "term_code": "2430",
+          "term_name": "2026-27 Term 2",
+          "schedule": [
+            {
+              "section": "--LEC (10167)",
+              "meetings": [
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "11/1, 18/1, 25/1, 1/2"
+                },
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "15/2, 22/2, 1/3, 8/3, 15/3, 22/3"
+                },
+                {
+                  "time": "Mo 6:30PM - 9:15PM",
+                  "location": "Science Centre L4",
+                  "instructor": "Professor LEE Chi Wai",
+                  "dates": "12/4, 19/4, 26/4"
+                }
+              ],
+              "availability": {
+                "capacity": "80",
+                "enrolled": "0",
+                "waitlist_capacity": "0",
+                "waitlist_total": "0",
+                "available_seats": "80",
+                "status": "Open"
+              },
+              "class_attributes": "English only",
+              "enrollment_requirement": "For students in MSc Financial Technology; or For students in PgD Financial Technology"
+            }
+          ]
+        }
+      ],
+      "description": "This course aims to provide students with the views of global, and in particular China and HK FinTech innovation landscape, including virtual banking and other business model innovation, associated opportunities and challenges. It covers topics including digital lending, digital payment, big data analysis application, FinTech partnership & incubation, Open API, digital product propositions, organizational design to support innovation. This is relevant for students who are interested to work in innovation-related departments in traditional institutions, FinTechs or intend to initiate a start-up. The course also covers the latest development in financial technology innovations and offers case studies.",
+      "enrollment_requirement": "For students in MSc Financial Technology; or For students in PgD Financial Technology",
+      "course_attributes": "",
+      "academic_career": "Postgraduate - Taught",
+      "grading_basis": "Graded",
+      "component": "Lecture",
+      "campus": "Main Campus",
+      "academic_group": "Div of Engineering",
+      "academic_org": "Div of Engineering",
+      "learning_outcomes": "At the end of the course of studies, students will have acquired the ability to\n1. outline the essence of FinTech innovation and different business model applications across myriad markets globally;\n2. understand towards the differences between virtual banking and traditional banking, FinTech and virtual banking, and the technological applications in different markets;\n3. design different virtual banking products with industry experts sharing first-hand experience and form good understanding on the regulatory and technological implications regarding virtual banking in global landscape; and\n4. create and spur innovation in different organizations.",
+      "course_syllabus": "Lesson 1: What is FinTech innovation?\n• Definition of innovation and impact to financial industry\n• Background on global FinTech trend and various vertical segments\n• Design-led thinking approach and customer-oriented mindset (essence: customer journey mapping and customer experience creation)\n• Difference between the West and the East\n• Introduction of the course assessment framework\n\nLesson 2: What is virtual banking v.s. traditional banking?\n• Difference between virtual banking and traditional (online) banking\n• In-class discussion\n• Introduction of global virtual (digital) banking market development\n• Background on global virtual banking landscape\n\nLesson 3: Is virtual banking a FinTech?\n• Introduction of virtual banking product offerings and value proposition\n• Case study of virtual banking: Monzo and KaokaoBank\n• FinTech: unbundle v.s. rebundle\n• Case study of “rebundle” FinTech: Revolut and Wealthfront\n• Introduction of essay paper (project work): identify 2 FinTechs who are in the same vertical segment (1 each for the West and the East), share views on their business model innovation similarities and differences; comment if this can be applied in Hong Kong and why\n\nLesson 4: FinTech business model innovations – virtual banking\n• Introduction of business model innovation\n• Virtual banking business model archetypes\n• Opportunities and challenges of virtual banking\n• Case study on virtual banks (in-class discussion)\n- Global : ING Direct and N26\n- China: PingAn Orange Bank, Webank and Mybank\n\nLesson 5: Virtual banking product offering – payment and lending\n• Introduction of digital payment development and impact to credit card\n- Guest speaker\n• Introduction of consumer finance and P2P development in China, difference with traditional bank lending\n• Application of big data analytics and machine learning technology\n- Guest speaker\n\nLesson 6: Virtual banking product offering – account and Open API\n• Introduction of HK remote account opening and impact to virtual banking\n- Guest speaker\n• Introduction of HK Open API initiative and comparison with global practices\n• Case study on Open API (in-class discussion)\n- UK : Starling marketplace, HSBC Connected Money\n- HK: ZhongAn, MoneyHero\n• Technology risk impact arising from Open API\n• Introduction of presentation (course work): identify a virtual bank that is launched in Hong Kong and analyze their business operating model, suggest plans on their iteration if you’re the management team\n\nLesson 7: Virtual banking - China and Hong Kong regulation landscape\n• Background of HKMA 7 initiatives under “a new era of smart banking”\n- Guest speaker\n• Background of China virtual banking regulation and landscape\n• What’s next for BATJ and traditional banks – TechFin\n• Potential of Greater Bay Area for HK virtual banking development\n\nLesson 8: Virtual banking - technology application\n• Introduction of AI, blockchain, cloud and data (ABCD)\n• Application of ABCD to virtual banking\n• Challenges and opportunities arising from ABCD\n- Guest speaker\n\nLesson 9: FinTech business model innovations - others\n• The rise of platforms – using technology, data and customer base to create new business model\n• Case study (in-class discussion)\n- China: Zhong An (insurance)\n- US: Amazon, Paypal and Square (platform lending)\n- Southeast Asia: Grab\n• What is blockchain and its applications in different markets\n- Guest speaker\n\nLesson 10: FinTech partnership & incubation\n• FinTech: friend or foe to traditional banking\n• Ecosystem and partnership – day in the life of a traditional bank\n• Opportunities and challenges to FinTech incubation\n- Guest speaker\n\nLesson 11: Organizational design to support innovation\n• Start up in a traditional banking v.s. start up in a virtual banking\n• Difference in strategy, decision making process and way of working\n- Guest speaker\n\nLesson 12: Presentation",
+      "assessment_types": {
+        "Attendance": "7",
+        "Essays": "35",
+        "Presentation": "50",
+        "Participation": "8"
+      },
+      "feedback_evaluation": "1. Course evaluation and questionnaire\n2. Question-and-answer sessions during class\n3. Student consultation during office hours or online",
+      "required_readings": "Details will be provided by the course instructor.",
+      "recommended_readings": "Details will be provided by the course instructor."
     },
     {
       "subject": "FTEC",
