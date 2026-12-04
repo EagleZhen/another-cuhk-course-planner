@@ -9,7 +9,7 @@ import ShoppingCart from '@/components/ShoppingCart'
 import StaleVersionNotice from '@/components/StaleVersionNotice'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Search, Archive } from 'lucide-react'
+import { Search, Archive, CirclePause } from 'lucide-react'
 import {
   detectConflicts,
   enrollmentsToCalendarEvents,
@@ -507,39 +507,44 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Data source disclaimer — swapped out for the reference-mode bar on archived years */}
+      {/* Data source notice — swapped out for the reference-mode bar on archived years.
+          TODO: restore the "frequently synced" disclaimer once scrapes resume. */}
       {!isArchivedYear && (
-        <div className="relative bg-amber-50 border-b border-amber-200 text-amber-800 text-xs text-center py-1.5 px-4">
-          {/* One sentence per line below sm, where a single line orphans "CUSIS." */}
-          <span className="block sm:inline">
-            Data frequently synced from{' '}
+        <div className="relative bg-orange-100 border-b border-orange-300 text-orange-900 text-xs text-center text-balance py-1.5 px-4">
+          <p className="font-semibold">
+            <CirclePause className="mr-1 inline h-3.5 w-3.5 -translate-y-px text-orange-600" />
+            Updates paused:{' '}
             <a
               href="http://rgsntl.rgs.cuhk.edu.hk/aqs_prd_applx/Public/tt_dsp_crse_catalog.aspx"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-amber-900 font-medium"
+              className="underline hover:text-orange-950"
             >
               the official course catalog
-            </a>
-            .
-          </span>{' '}
-          <span className="block font-semibold sm:inline">
-            When they differ, trust{' '}
-            <a
-              href="https://cusis.cuhk.edu.hk/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-amber-900 font-bold"
-            >
-              CUSIS
-            </a>
-            .
-          </span>
+            </a>{' '}
+            is under maintenance, with no end date announced yet.
+          </p>
+          {/* One sentence per line below sm, so the break falls between sentences */}
+          <p>
+            <span className="block sm:inline">Planning works as usual.</span>{' '}
+            <span className="block sm:inline">
+              If the data here differs, trust{' '}
+              <a
+                href="https://cusis.cuhk.edu.hk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-orange-950 font-semibold"
+              >
+                CUSIS
+              </a>
+              .
+            </span>
+          </p>
           {catalog.scrapedAt && (
-            /* Pinned right only from lg: the centred message needs the timestamp's
+            /* Pinned right only from xl: the centred message needs the timestamp's
                width clear on both sides, which narrower screens cannot give.
                TODO(#409): share with the other sync timestamps. */
-            <div className="text-amber-700 lg:absolute lg:right-4 lg:top-1/2 lg:-translate-y-1/2">
+            <div className="text-orange-800 xl:absolute xl:right-4 xl:top-1/2 xl:-translate-y-1/2">
               {/* Only the <time> waits for hydration, as in the filter panel: a
                   prerendered one is what iOS data detectors latch onto, and it would
                   wrap the placeholder. The line renders either way so the banner
