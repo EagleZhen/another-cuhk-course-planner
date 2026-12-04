@@ -541,14 +541,14 @@ export default function Home() {
             </span>
           </p>
           {catalog.scrapedAt && (
-            /* Pinned right only from xl: the centred message needs the timestamp's
+            /* Pinned right only from xl: the centered message needs the timestamp's
                width clear on both sides, which narrower screens cannot give.
                TODO(#409): share with the other sync timestamps. */
             <div className="text-orange-800 xl:absolute xl:right-4 xl:top-1/2 xl:-translate-y-1/2">
               {/* Only the <time> waits for hydration, as in the filter panel: a
                   prerendered one is what iOS data detectors latch onto, and it would
                   wrap the placeholder. The line renders either way so the banner
-                  cannot grow a row under lg, where this sits in flow. */}
+                  cannot grow a row under xl, where this sits in flow. */}
               Last synced:{' '}
               {isHydrated ? (
                 <time dateTime={catalog.scrapedAt.toISOString()}>
