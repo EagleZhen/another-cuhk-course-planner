@@ -513,14 +513,14 @@ export default function Home() {
         <div className="relative bg-orange-100 border-b border-orange-300 text-orange-900 text-xs text-center text-balance py-1.5 px-4">
           <p className="font-semibold">
             <CirclePause className="mr-1 inline h-3.5 w-3.5 -translate-y-px text-orange-600" />
-            Updates paused:{' '}
+            Data updates paused:{' '}
             <a
               href="http://rgsntl.rgs.cuhk.edu.hk/aqs_prd_applx/Public/tt_dsp_crse_catalog.aspx"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-orange-950"
             >
-              the official course catalog
+              CUHK&apos;s public course catalog
             </a>{' '}
             is under maintenance, with no end date announced yet.
           </p>
