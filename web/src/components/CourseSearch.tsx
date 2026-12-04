@@ -15,6 +15,7 @@ import {
   Search,
   ShoppingCart,
   AlertTriangle,
+  Clock,
   HardDrive,
   Shuffle,
   Lightbulb,
@@ -734,9 +735,8 @@ export default function CourseSearch({
                     <span className="whitespace-nowrap">Check CUSIS for real-time course info</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3 flex justify-center flex-shrink-0">
-                      <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-                    </span>
+                    {/* Nudged down: centered, the clock looks slightly high beside the text */}
+                    <Clock className="w-3 h-3 translate-y-[0.5px] text-gray-400 flex-shrink-0" />
                     <span className="whitespace-nowrap">
                       Last data sync:{' '}
                       {/* The whole element waits for mount: a prerendered <time> is what iOS
