@@ -28,4 +28,4 @@ Real data the app mishandles, however rare, is a Bug; put the sample (course cod
 
 ## Labels
 
-Issues carry only scope labels; the other labels are archived. Name scope labels exactly as the scopes in [commit-conventions.md](commit-conventions.md). Pick the narrowest; omit when cross-cutting. Create the label the first time a scope needs one.
+Issues carry only scope labels; the other labels are archived. Name scope labels exactly as the scopes in [commit-conventions.md](commit-conventions.md). Use the scope the fixing commit would take; omit the label when it would take none. Create the label the first time a scope needs one.
