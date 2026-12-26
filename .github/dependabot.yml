@@ -1,22 +1,23 @@
 # Version-update PRs. Security updates run separately from repo settings.
 # Minor/patch updates grouped per ecosystem/directory; majors come separately for a closer look.
-# Web updates run Friday evenings; other groups run on the first of each month, all at 18:00 HKT.
+# Monthly, because every merge redeploys the site and can refresh tabs students left open.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /web
     schedule:
-      interval: weekly
-      day: friday
+      interval: monthly
       time: '18:00'
       timezone: Asia/Hong_Kong
     labels:
       - dependencies
-    # ESLint v10 crashes eslint-config-next's bundled plugins; see docs/decisions.md.
+    # Both crash `npm run lint`; docs/decisions.md says when to lift each.
     ignore:
       - dependency-name: eslint
         update-types:
           - version-update:semver-major
+      - dependency-name: typescript
+        versions: ['>=7']
     groups:
       minor-and-patch:
         update-types:

@@ -124,6 +124,14 @@ Decision: hold `eslint` at `^9` in [web/package.json](../web/package.json).
 
 Lift once `eslint-config-next` ships a v10-compatible `eslint-plugin-react`. Until then [dependabot.yml](../.github/dependabot.yml) ignores the major, so no PR reappears.
 
+## Hold TypeScript Below v7
+
+TypeScript 7 crashes `npm run lint`, because `typescript-eslint` doesn't support it yet. Everything else already works on it, and the only gain is a typecheck about a second faster.
+
+Decision: stay below 7 for now. [dependabot.yml](../.github/dependabot.yml) skips 7 and up but still offers 6.
+
+Lift once `typescript-eslint` lists `typescript` 7 in its peer dependencies and `eslint-config-next` uses that version. Its experimental TypeScript 7 mode doesn't count, since it still needs 6 installed.
+
 ## Leave Python Dependencies Uncapped
 
 Dependabot updates `uv.lock` within an upper cap but never proposes widening one, so a capped release arrives as silence — `<2026.0` blocked every 2026 `tzdata` release.
