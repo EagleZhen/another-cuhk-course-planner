@@ -1,14 +1,6 @@
 // PostHog initialization for Next.js 15+ (instrumentation-client pattern)
 // Runs client-side before the app becomes interactive
 
-/* FUTURE ANALYTICS NAMING CONVENTION:
- * - Use snake_case: course_search, subject_access
- * - Use category:object_action format: "subject_access:csci_button_click"
- * - Present tense verbs: click, submit, create, view, add
- * - Boolean properties: is_subscribed, has_conflicts
- * - Timestamps: user_creation_date, last_visit_timestamp
- */
-
 import posthog from 'posthog-js'
 import { getClientExceptionContext, preparePostHogEvent } from '@/lib/posthogEvent'
 import { encodeProxyPath, PROXY_PREFIX } from '@/lib/posthogProxy'

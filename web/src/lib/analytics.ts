@@ -1,15 +1,33 @@
 // PostHog Analytics - Privacy-First Value Tracking
 // PostHog is initialized in instrumentation-client.ts
+//
+// Counts show what people do, not why.
+// We check them when something breaks, before changing a feature, and when registration opens.
+//
+// Name events as thing + what happened, in snake_case: course_added, filter_cleared.
+// Start yes/no properties with is_ or has_.
+// If an event's meaning changes, give it a new name so old and new counts don't mix.
 
 import posthog from 'posthog-js'
 import type { UserFilterKey } from '@/lib/courseFilters'
+
+declare global {
+  interface Window {
+    // Only browser tests set this, to see what the app sends (see e2e/helpers/analytics.ts).
+    recordAnalyticsEvent?: (event: string, properties?: Record<string, unknown>) => void
+  }
+}
 
 // Simple tracking helper using direct PostHog import
 const track = (event: string, properties?: Record<string, unknown>) => {
   if (typeof window !== 'undefined') {
     posthog.capture(event, properties)
+    window.recordAnalyticsEvent?.(event, properties)
   }
 }
+
+export type ConflictFix =
+  'section_cycling' | 'course_hiding' | 'course_removal' | 'cart_replacement'
 
 export const analytics = {
   // === HYPOTHESIS 1: "App Helps People Plan Schedules" ===
@@ -24,6 +42,7 @@ export const analytics = {
 
   // Track course viewing → measures exploration behavior
   // Key question: Are students browsing casually or with enrollment intent?
+  // Only cards the student opens. Cards the app opens by itself aren't counted.
   courseViewed: (course: string, subject: string) => {
     track('course_viewed', { course, subject })
   },
@@ -31,14 +50,33 @@ export const analytics = {
   // Track enrollment → measures conversion from discovery to action (KEEP term for planning analysis)
   // Key decisions: Focus on discovery vs planning features? Which terms get enrollment activity?
   // `no_conflict_active`: was the no-conflict filter shaping the list at add time — the outcome signal.
-  courseAdded: (course: string, subject: string, termName: string, noConflictActive: boolean) => {
-    track('course_added', { course, subject, term: termName, no_conflict_active: noConflictActive })
+  // `is_update`: the course was already in the cart ("Replace cart"). Missing on older events.
+  courseAdded: (
+    course: string,
+    subject: string,
+    termName: string,
+    noConflictActive: boolean,
+    isUpdate: boolean
+  ) => {
+    track('course_added', {
+      course,
+      subject,
+      term: termName,
+      no_conflict_active: noConflictActive,
+      is_update: isUpdate,
+    })
   },
 
   // Track search effectiveness → informs discovery method priority (search vs browse)
   // Key question: What result count range leads to successful course selection?
-  searchUsed: (resultsCount: number) => {
-    track('search_used', { results_count: resultsCount })
+  // One per finished search. Replaces `search_used`, which counted one search several times.
+  // The text itself is never sent, only whether it looks like a course code (has a digit).
+  searchCompleted: (text: string, resultsCount: number, hasOtherFilters: boolean) => {
+    track('search_completed', {
+      results_count: resultsCount,
+      query_kind: /\d/.test(text) ? 'code' : 'text',
+      has_other_filters: hasOtherFilters,
+    })
   },
 
   // Track shuffle usage → validates course discovery encouragement feature
@@ -100,8 +138,16 @@ export const analytics = {
   // Track successful conflict resolution → validates core scheduling utility
   // Key question: Does conflict detection actually help users succeed?
   // Cross-analyze with general usage patterns above to understand conflict-specific behavior
-  conflictResolved: (resolutionMethod: string) => {
-    track('conflict_resolved', { resolution_method: resolutionMethod })
+  // Sent when an action clears the last clash. Fixing one of two isn't counted.
+  // Replaces `conflict_resolved`, which sometimes credited the wrong action.
+  conflictCleared: (method: ConflictFix) => {
+    track('conflict_cleared', { method })
+  },
+
+  // Track "Review next conflict", shown when a clash is in another week than the one on screen
+  // Key question: Do users need help finding clashes that only happen in some weeks?
+  conflictWeekJumped: () => {
+    track('conflict_week_jumped')
   },
 
   // === PLANNING BEHAVIOR ===
@@ -109,8 +155,16 @@ export const analytics = {
   // Track term switches → reveals active planning behavior patterns
   // Key questions: How often do users actively switch between terms?
   // Key decisions: Focus on current term UX vs multi-semester planning features?
+  // Sent on every pick from the year or term menu, even the one already showing.
+  // Picking a year sends that year's first term. Opening the page sends nothing.
   termAccessed: (termName: string) => {
     track('term_accessed', { term: termName })
+  },
+
+  // Track "Skip repeated weeks", which is on when the page opens
+  // Key question: Is on the right default, or do users turn it off to see every week?
+  repeatWeeksToggled: (isSkipping: boolean) => {
+    track('repeat_weeks_toggled', { is_skipping: isSkipping })
   },
 
   // === SCHEDULE FINALIZATION ===

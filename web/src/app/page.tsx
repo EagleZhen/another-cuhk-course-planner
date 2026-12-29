@@ -36,7 +36,7 @@ import type {
   SectionChange,
 } from '@/lib/types'
 import posthog from 'posthog-js'
-import { analytics } from '@/lib/analytics'
+import { analytics, type ConflictFix } from '@/lib/analytics'
 import { getSubjectTitle } from '@/lib/subjectUtils'
 import { TERMS_BY_YEAR } from '@/lib/generated/terms'
 import { SCHEDULE_DATA_VERSION, DEFAULT_CURRENT_TERM, CURRENT_ACADEMIC_YEAR } from '@/lib/constants'
@@ -71,8 +71,8 @@ export default function Home() {
   const [subjectSearchTerm, setSubjectSearchTerm] = useState('')
   const [isHydrated, setIsHydrated] = useState<boolean>(false)
 
-  // Conflict resolution tracking
-  const [lastResolutionMethod, setLastResolutionMethod] = useState<string | null>(null)
+  // The student's last action during a clash, until we check whether it cleared the clash
+  const conflictFixRef = useRef<ConflictFix | null>(null)
 
   // Term-specific subject filter persistence (session state only)
   const [subjectFiltersByTerm, setSubjectFiltersByTerm] = useState<Map<string, Set<string>>>(
@@ -218,7 +218,10 @@ export default function Home() {
         console.debug(`Cleared empty schedule for ${currentTerm}`)
       }
     } catch (error) {
-      console.error('Failed to save schedule:', error)
+      posthog.captureException(error, {
+        error_context: 'schedule_save',
+        term: currentTerm,
+      })
     }
   }, [courseEnrollments, currentTerm, restoredTerm])
 
@@ -230,6 +233,7 @@ export default function Home() {
     // Detect conflicts and return
     return detectConflicts(events)
   }, [courseEnrollments, currentTerm])
+  const hasConflicts = calendarEvents.some((event) => event.hasConflict)
 
   // Section details that changed since the user last saw them. Invalid enrollments surface
   // through the cart's banner/card instead, so they do not need a meeting-level diff.
@@ -243,16 +247,12 @@ export default function Home() {
     return map
   }, [courseEnrollments])
 
-  // Track conflict resolution when conflicts are resolved after user actions
+  // Check each action once, then forget it, so it can't take credit for a later change.
+  // Depends on `calendarEvents` so it also runs after actions that didn't clear the clash.
   useEffect(() => {
-    const hasConflicts = calendarEvents.some((event) => event.hasConflict)
-
-    // If we had a recent resolution method tracked and no conflicts remain, track successful resolution
-    if (lastResolutionMethod && !hasConflicts) {
-      analytics.conflictResolved(lastResolutionMethod)
-      setLastResolutionMethod(null) // Reset after tracking
-    }
-  }, [calendarEvents, lastResolutionMethod])
+    if (conflictFixRef.current && !hasConflicts) analytics.conflictCleared(conflictFixRef.current)
+    conflictFixRef.current = null
+  }, [calendarEvents, hasConflicts])
 
   // Handle term change - localStorage will handle schedule restoration
   const handleTermChange = (newTerm: string) => {
@@ -264,14 +264,9 @@ export default function Home() {
   }
 
   const handleToggleVisibility = (enrollmentId: string) => {
-    // Check if there are conflicts and we're hiding a course (for conflict resolution tracking)
-    const hasConflicts = calendarEvents.some((event) => event.hasConflict)
     const targetEnrollment = courseEnrollments.find((e) => e.courseId === enrollmentId)
 
-    if (hasConflicts && targetEnrollment?.isVisible) {
-      // Only track when hiding a visible course during conflicts
-      setLastResolutionMethod('course_hiding')
-    }
+    if (hasConflicts && targetEnrollment?.isVisible) conflictFixRef.current = 'course_hiding'
 
     // Track general visibility toggle behavior (regardless of conflicts)
     if (targetEnrollment) {
@@ -350,11 +345,7 @@ export default function Home() {
   }
 
   const handleRemoveCourse = (enrollmentId: string) => {
-    // Check if there are conflicts before removal (for conflict resolution tracking)
-    const hasConflicts = calendarEvents.some((event) => event.hasConflict)
-    if (hasConflicts) {
-      setLastResolutionMethod('course_removal')
-    }
+    if (hasConflicts) conflictFixRef.current = 'course_removal'
 
     // Track general course removal behavior (regardless of conflicts)
     const targetEnrollment = courseEnrollments.find((e) => e.courseId === enrollmentId)
@@ -369,11 +360,7 @@ export default function Home() {
   }
 
   const handleSectionChange = (enrollmentId: string, sectionType: string, newSectionId: string) => {
-    // Check if there are conflicts before section change (for conflict resolution tracking)
-    const hasConflicts = calendarEvents.some((event) => event.hasConflict)
-    if (hasConflicts) {
-      setLastResolutionMethod('section_cycling')
-    }
+    if (hasConflicts) conflictFixRef.current = 'section_cycling'
 
     setCourseEnrollments((prev) =>
       prev.map((enrollment) => {
@@ -444,7 +431,10 @@ export default function Home() {
         enrollment.course.courseCode === course.courseCode
     )
 
-    if (existingEnrollmentIndex >= 0) {
+    const isUpdate = existingEnrollmentIndex >= 0
+    if (isUpdate) {
+      if (hasConflicts) conflictFixRef.current = 'cart_replacement'
+
       // Update existing enrollment with new sections
       setCourseEnrollments((prev) =>
         prev.map((enrollment, index) =>
@@ -478,7 +468,8 @@ export default function Home() {
       `${course.subject}${course.courseCode}`,
       course.subject,
       termName,
-      noConflictActive
+      noConflictActive,
+      isUpdate
     )
 
     // Clear global section selections for this course after adding/updating

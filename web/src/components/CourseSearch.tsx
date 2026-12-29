@@ -113,6 +113,9 @@ const CAREER_SHORT_LABEL: Record<AcademicCareer, string> = {
 // doesn't churn the context identity on every render.
 const EMPTY_ENROLLMENTS: CourseEnrollment[] = []
 
+// Long enough that a pause while typing doesn't count as a finished search.
+const SEARCH_FINISHED_MS = 1500
+
 /** Return a shuffled copy (Fisher-Yates), leaving the input untouched. */
 function shuffledCopy<T>(items: T[]): T[] {
   const copy = [...items]
@@ -178,6 +181,8 @@ export default function CourseSearch({
   })
   const [searchSequence, setSearchSequence] = useState(0) // Track new searches for auto-expansion
   const [isFromCourseDetails, setIsFromCourseDetails] = useState(false) // Track if search is from course details
+  // The last search counted or filled in by the app, so it isn't counted again.
+  const handledSearchRef = useRef('')
 
   useEffect(() => setMounted(true), [])
 
@@ -272,6 +277,7 @@ export default function CourseSearch({
     if (onSearchControlReady) {
       onSearchControlReady((term: string, fromCourseDetails = false) => {
         setSearchTerm(term)
+        handledSearchRef.current = term
         setIsFromCourseDetails(fromCourseDetails)
         // Increment search sequence to trigger auto-expansion of first result
         setSearchSequence((prev) => prev + 1)
@@ -519,13 +525,6 @@ export default function CourseSearch({
     performFiltering,
   ])
 
-  // Track search analytics - only when search is used
-  useEffect(() => {
-    if (debouncedSearchTerm.trim()) {
-      analytics.searchUsed(displayResults.total)
-    }
-  }, [debouncedSearchTerm, displayResults.total])
-
   const normalizedSearchTerm = searchTerm.trim().toUpperCase()
   const searchedSubjectCode = normalizedSearchTerm.match(/^([A-Z]{2,4})(?=\d{3,4})/)?.[1]
   const selectedSubjectList = Array.from(selectedSubjects).sort()
@@ -605,6 +604,24 @@ export default function CourseSearch({
     noConflictOnly ||
     selectedCareers.size !== 1 ||
     !selectedCareers.has('Undergraduate')
+
+  // Count a search once its text and results have held still. Any change restarts the wait.
+  const isSearchSettled =
+    catalog.status === 'ready' && !isFiltering && debouncedSearchTerm === searchTerm
+  useEffect(() => {
+    const text = searchTerm.trim()
+    if (!text) {
+      handledSearchRef.current = ''
+      return
+    }
+    if (!isSearchSettled || text === handledSearchRef.current) return
+
+    const timer = setTimeout(() => {
+      handledSearchRef.current = text
+      analytics.searchCompleted(text, displayResults.total, hasNarrowingFilter)
+    }, SEARCH_FINISHED_MS)
+    return () => clearTimeout(timer)
+  }, [searchTerm, isSearchSettled, displayResults.total, hasNarrowingFilter])
 
   const resultsSummary = showResultsSummary ? (
     <div className="flex items-center justify-between gap-2 mb-3">
