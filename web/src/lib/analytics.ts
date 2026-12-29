@@ -3,6 +3,9 @@
 //
 // Counts show what people do, not why.
 // We check them when something breaks, before changing a feature, and when registration opens.
+//
+// Name events as thing + what happened, in snake_case: course_added, filter_cleared.
+// Start yes/no properties with is_ or has_.
 // If an event's meaning changes, give it a new name so old and new counts don't mix.
 
 import posthog from 'posthog-js'
