@@ -144,6 +144,12 @@ export const analytics = {
     track('conflict_cleared', { method })
   },
 
+  // Track "Review next conflict", shown when a clash is in another week than the one on screen
+  // Key question: Do users need help finding clashes that only happen in some weeks?
+  conflictWeekJumped: () => {
+    track('conflict_week_jumped')
+  },
+
   // === PLANNING BEHAVIOR ===
 
   // Track term switches → reveals active planning behavior patterns
@@ -152,6 +158,12 @@ export const analytics = {
   // Only switches: the term the page opens on isn't sent.
   termAccessed: (termName: string) => {
     track('term_accessed', { term: termName })
+  },
+
+  // Track "Skip repeated weeks", which is on when the page opens
+  // Key question: Is on the right default, or do users turn it off to see every week?
+  repeatWeeksToggled: (isSkipping: boolean) => {
+    track('repeat_weeks_toggled', { is_skipping: isSkipping })
   },
 
   // === SCHEDULE FINALIZATION ===

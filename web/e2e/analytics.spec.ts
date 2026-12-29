@@ -7,7 +7,7 @@ import { openPlannerAtTerm, selectTerm } from './helpers/planner'
 const TERM_ONE = '2026-27 Term 1'
 const TERM_TWO = '2026-27 Term 2'
 
-const fixture = (code: string, times = ['Mo 9:30AM - 10:15AM']) => ({
+const fixture = (code: string, times = ['Mo 9:30AM - 10:15AM'], mondays = '7/9') => ({
   subject: 'ACCT',
   course_code: code,
   title: `Fixture ${code}`,
@@ -27,7 +27,7 @@ const fixture = (code: string, times = ['Mo 9:30AM - 10:15AM']) => ({
           location: 'Room 101',
           instructor: 'Staff',
           // Classes only clash on the same date.
-          dates: time.startsWith('Mo') ? '7/9' : '8/9',
+          dates: time.startsWith('Mo') ? mondays : '8/9',
         },
       ],
     })),
@@ -233,4 +233,27 @@ test('replacing a course already in the cart is marked as an update', async ({ p
       { course: 'ACCT1002', is_update: false },
       { course: 'ACCT1001', is_update: true },
     ])
+})
+
+test('jumping to a clash and toggling repeated weeks are recorded', async ({ page }) => {
+  // They clash in week 1 only, so week 2 offers the jump.
+  await page.clock.setFixedTime(new Date('2026-09-15T10:00:00+08:00'))
+  const sentEvents = await recordAnalytics(page)
+  await openPlannerAtTerm(page, {
+    term: TERM_ONE,
+    catalog: { '2026-27/ACCT': [fixture('1001', undefined, '7/9, 14/9'), fixture('1002')] },
+  })
+  await putInCart(page, '1001', 'A-LEC (1)')
+  await putInCart(page, '1002', 'A-LEC (1)')
+
+  await page.getByRole('button', { name: 'Review next conflict' }).click()
+  await expect(page.getByText('Week 1 of 2')).toBeVisible()
+  await expect.poll(() => sentEvents('conflict_week_jumped')).toHaveLength(1)
+
+  const skipRepeats = page.getByRole('button', { name: 'Skip repeated weeks' })
+  await skipRepeats.click()
+  await skipRepeats.click()
+  await expect
+    .poll(() => sentEvents('repeat_weeks_toggled'))
+    .toEqual([{ is_skipping: false }, { is_skipping: true }])
 })
