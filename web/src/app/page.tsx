@@ -218,7 +218,10 @@ export default function Home() {
         console.debug(`Cleared empty schedule for ${currentTerm}`)
       }
     } catch (error) {
-      console.error('Failed to save schedule:', error)
+      posthog.captureException(error, {
+        error_context: 'schedule_save',
+        term: currentTerm,
+      })
     }
   }, [courseEnrollments, currentTerm, restoredTerm])
 
