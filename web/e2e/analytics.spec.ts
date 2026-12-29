@@ -4,12 +4,10 @@ import { recordAnalytics } from './helpers/analytics'
 import { mockCatalog } from './helpers/catalog'
 import { openPlannerAtTerm, selectTerm } from './helpers/planner'
 
-// One finished search sends one `search_completed`.
-
 const TERM_ONE = '2026-27 Term 1'
 const TERM_TWO = '2026-27 Term 2'
 
-const fixture = (code: string) => ({
+const fixture = (code: string, times = ['Mo 9:30AM - 10:15AM']) => ({
   subject: 'ACCT',
   course_code: code,
   title: `Fixture ${code}`,
@@ -21,14 +19,18 @@ const fixture = (code: string) => ({
   ].map(([term_code, term_name]) => ({
     term_code,
     term_name,
-    schedule: [
-      {
-        section: '--LEC (1)',
-        meetings: [
-          { time: 'Mo 9:30AM - 10:15AM', location: 'Room 101', instructor: 'Staff', dates: '' },
-        ],
-      },
-    ],
+    schedule: times.map((time, index) => ({
+      section: `${'ABC'[index]}-LEC (${index + 1})`,
+      meetings: [
+        {
+          time,
+          location: 'Room 101',
+          instructor: 'Staff',
+          // Classes only clash on the same date.
+          dates: time.startsWith('Mo') ? '7/9' : '8/9',
+        },
+      ],
+    })),
   })),
 })
 
@@ -141,4 +143,82 @@ test('a search typed while courses load waits for the real results', async ({ pa
   await expect
     .poll(() => sentEvents('search_completed'))
     .toEqual([{ results_count: 1, query_kind: 'code', has_other_filters: false }])
+})
+
+const clashWarning = (page: Page) => page.getByTitle('Selected sections have time conflicts')
+
+const cartCard = (page: Page, course: string) =>
+  page.locator('[data-shopping-cart] .border-l-4').filter({ hasText: course })
+
+// Picks a section in the search results, then adds the course or replaces it in the cart.
+async function putInCart(page: Page, code: string, section: string) {
+  await searchBox(page).fill(`ACCT${code}`)
+  await expect(page.getByText('Showing 1 course')).toBeVisible()
+  // Course cards sit inside the search panel, which is a card too.
+  const card = page
+    .locator('[data-course-search] [data-slot="card"] [data-slot="card"]')
+    .filter({ hasText: `Fixture ${code}` })
+  await card.getByText(`Fixture ${code}`).filter({ visible: true }).click()
+  await card.getByRole('button', { name: `Section ${section}` }).click()
+  await card.getByRole('button', { name: /^(Add to cart|Replace cart)$/ }).click()
+}
+
+// ACCT1002 clashes with the A and B sections of ACCT1001, but not with C.
+async function openWithClash(page: Page) {
+  const sentEvents = await recordAnalytics(page)
+  await openPlannerAtTerm(page, {
+    term: TERM_ONE,
+    catalog: {
+      '2026-27/ACCT': [
+        fixture('1001', ['Mo 9:30AM - 10:15AM', 'Mo 9:45AM - 10:30AM', 'Tu 9:30AM - 10:15AM']),
+        fixture('1002'),
+      ],
+    },
+  })
+  await putInCart(page, '1001', 'A-LEC (1)')
+  await putInCart(page, '1002', 'A-LEC (1)')
+  await expect(clashWarning(page)).toBeVisible()
+  return () => sentEvents('conflict_cleared')
+}
+
+test('the action that clears a clash is recorded', async ({ page }) => {
+  const cleared = await openWithClash(page)
+
+  await page.getByTitle('Next section').click()
+  await expect(cartCard(page, 'ACCT1001')).toContainText('B-LEC')
+  await page.getByTitle('Next section').click()
+  await expect(clashWarning(page)).toBeHidden()
+
+  await page.getByTitle('Previous section').click()
+  await expect(clashWarning(page)).toBeVisible()
+  await cartCard(page, 'ACCT1002').getByTitle('Hide course').click()
+  await expect(clashWarning(page)).toBeHidden()
+
+  await cartCard(page, 'ACCT1002').getByTitle('Show course').click()
+  await expect(clashWarning(page)).toBeVisible()
+  await cartCard(page, 'ACCT1002').getByTitle('Remove course').click()
+  await expect(clashWarning(page)).toBeHidden()
+
+  await expect
+    .poll(cleared)
+    .toEqual([
+      { method: 'section_cycling' },
+      { method: 'course_hiding' },
+      { method: 'course_removal' },
+    ])
+})
+
+test('an action that leaves the clash gets no credit for a later change', async ({ page }) => {
+  const cleared = await openWithClash(page)
+
+  await page.getByTitle('Next section').click()
+  await expect(cartCard(page, 'ACCT1001')).toContainText('B-LEC')
+  await selectTerm(page, TERM_TWO)
+  await expect(clashWarning(page)).toBeHidden()
+  await selectTerm(page, TERM_ONE)
+  await expect(clashWarning(page)).toBeVisible()
+
+  await putInCart(page, '1001', 'C-LEC (3)')
+  await expect(clashWarning(page)).toBeHidden()
+  await expect.poll(cleared).toEqual([{ method: 'cart_replacement' }])
 })

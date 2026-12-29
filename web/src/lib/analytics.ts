@@ -26,6 +26,9 @@ const track = (event: string, properties?: Record<string, unknown>) => {
   }
 }
 
+export type ConflictFix =
+  'section_cycling' | 'course_hiding' | 'course_removal' | 'cart_replacement'
+
 export const analytics = {
   // === HYPOTHESIS 1: "App Helps People Plan Schedules" ===
 
@@ -122,8 +125,10 @@ export const analytics = {
   // Track successful conflict resolution → validates core scheduling utility
   // Key question: Does conflict detection actually help users succeed?
   // Cross-analyze with general usage patterns above to understand conflict-specific behavior
-  conflictResolved: (resolutionMethod: string) => {
-    track('conflict_resolved', { resolution_method: resolutionMethod })
+  // Sent when an action clears the last clash. Fixing one of two isn't counted.
+  // Replaces `conflict_resolved`, which sometimes credited the wrong action.
+  conflictCleared: (method: ConflictFix) => {
+    track('conflict_cleared', { method })
   },
 
   // === PLANNING BEHAVIOR ===
