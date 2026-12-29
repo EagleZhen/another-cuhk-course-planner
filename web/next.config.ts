@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
   // `next dev` writes web/AGENTS.md and web/CLAUDE.md whenever it detects a coding agent.
   // The repo's own AGENTS.md already points agents at web/node_modules/next/dist/docs/.
   agentRules: false,
+  // Upgrade reminders are written to the same file; Dependabot already covers upgrades.
+  experimental: { agentUpgrade: false },
 
   turbopack: {
     root: process.cwd(),
