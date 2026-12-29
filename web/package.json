@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "predev": "[ ! package-lock.json -nt node_modules/.package-lock.json ] || npm ci",
     "dev": "next dev --turbopack",
     "build": "next build && node scripts/finalize-source-maps.mts",
     "start": "serve out --listen tcp://127.0.0.1:3000 --no-clipboard",
