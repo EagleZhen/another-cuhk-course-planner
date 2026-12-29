@@ -1,5 +1,9 @@
 // PostHog Analytics - Privacy-First Value Tracking
 // PostHog is initialized in instrumentation-client.ts
+//
+// Counts show what people do, not why.
+// We check them when something breaks, before changing a feature, and when registration opens.
+// If an event's meaning changes, give it a new name so old and new counts don't mix.
 
 import posthog from 'posthog-js'
 import type { UserFilterKey } from '@/lib/courseFilters'
@@ -24,6 +28,7 @@ export const analytics = {
 
   // Track course viewing → measures exploration behavior
   // Key question: Are students browsing casually or with enrollment intent?
+  // Only cards the student opens. Cards the app opens by itself aren't counted.
   courseViewed: (course: string, subject: string) => {
     track('course_viewed', { course, subject })
   },
@@ -109,6 +114,7 @@ export const analytics = {
   // Track term switches → reveals active planning behavior patterns
   // Key questions: How often do users actively switch between terms?
   // Key decisions: Focus on current term UX vs multi-semester planning features?
+  // Only switches: the term the page opens on isn't sent.
   termAccessed: (termName: string) => {
     track('term_accessed', { term: termName })
   },
