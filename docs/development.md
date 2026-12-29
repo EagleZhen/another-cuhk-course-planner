@@ -59,6 +59,8 @@ uv run pre-commit install
 
 `uv sync` installs the `pre-commit` command, but `uv run pre-commit install` is what connects it to `git commit`. If the hook is not installed, manual commands such as `uv run pre-commit run --all-files` still work, but `git commit` will not run the hooks automatically.
 
+Installing the hooks also makes `git pull` run `npm ci` when packages are out of date; restart your dev server afterwards. This does not happen when you switch branches or pull with rebase, so run `npm ci` yourself if packages changed.
+
 Install web dependencies:
 
 ```bash
