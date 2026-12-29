@@ -1,5 +1,3 @@
-default_install_hook_types: [pre-commit, post-merge]
-
 repos:
   # Ruff and Prettier run from the project's lockfiles, so pre-commit, CI, and the editor share one version.
   - repo: local
@@ -20,14 +18,6 @@ repos:
         language: system
         files: '\.(js|jsx|mjs|cjs|ts|tsx|mts|cts|md|jsonc?|ya?ml|css)$'
         exclude: '^(data/|web/public/data/|web/src/lib/generated/|docs/archived/|lab/)'
-      # Checks against the last install, not what the pull changed, so a missed install is retried.
-      - id: npm-ci
-        name: npm ci if a lockfile is newer than the last install
-        entry: bash -c 'for dir in . web; do [ ! "$dir/package-lock.json" -nt "$dir/node_modules/.package-lock.json" ] || (cd "$dir" && npm ci) || exit 1; done'
-        language: system
-        stages: [post-merge]
-        always_run: true
-        pass_filenames: false
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
