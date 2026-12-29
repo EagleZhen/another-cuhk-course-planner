@@ -50,8 +50,21 @@ export const analytics = {
   // Track enrollment → measures conversion from discovery to action (KEEP term for planning analysis)
   // Key decisions: Focus on discovery vs planning features? Which terms get enrollment activity?
   // `no_conflict_active`: was the no-conflict filter shaping the list at add time — the outcome signal.
-  courseAdded: (course: string, subject: string, termName: string, noConflictActive: boolean) => {
-    track('course_added', { course, subject, term: termName, no_conflict_active: noConflictActive })
+  // `is_update`: the course was already in the cart ("Replace cart"). Missing on older events.
+  courseAdded: (
+    course: string,
+    subject: string,
+    termName: string,
+    noConflictActive: boolean,
+    isUpdate: boolean
+  ) => {
+    track('course_added', {
+      course,
+      subject,
+      term: termName,
+      no_conflict_active: noConflictActive,
+      is_update: isUpdate,
+    })
   },
 
   // Track search effectiveness → informs discovery method priority (search vs browse)

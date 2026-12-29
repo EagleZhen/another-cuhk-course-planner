@@ -428,7 +428,8 @@ export default function Home() {
         enrollment.course.courseCode === course.courseCode
     )
 
-    if (existingEnrollmentIndex >= 0) {
+    const isUpdate = existingEnrollmentIndex >= 0
+    if (isUpdate) {
       if (hasConflicts) conflictFixRef.current = 'cart_replacement'
 
       // Update existing enrollment with new sections
@@ -464,7 +465,8 @@ export default function Home() {
       `${course.subject}${course.courseCode}`,
       course.subject,
       termName,
-      noConflictActive
+      noConflictActive,
+      isUpdate
     )
 
     // Clear global section selections for this course after adding/updating

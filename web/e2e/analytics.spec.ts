@@ -178,11 +178,11 @@ async function openWithClash(page: Page) {
   await putInCart(page, '1001', 'A-LEC (1)')
   await putInCart(page, '1002', 'A-LEC (1)')
   await expect(clashWarning(page)).toBeVisible()
-  return () => sentEvents('conflict_cleared')
+  return sentEvents
 }
 
 test('the action that clears a clash is recorded', async ({ page }) => {
-  const cleared = await openWithClash(page)
+  const sentEvents = await openWithClash(page)
 
   await page.getByTitle('Next section').click()
   await expect(cartCard(page, 'ACCT1001')).toContainText('B-LEC')
@@ -200,7 +200,7 @@ test('the action that clears a clash is recorded', async ({ page }) => {
   await expect(clashWarning(page)).toBeHidden()
 
   await expect
-    .poll(cleared)
+    .poll(() => sentEvents('conflict_cleared'))
     .toEqual([
       { method: 'section_cycling' },
       { method: 'course_hiding' },
@@ -209,7 +209,7 @@ test('the action that clears a clash is recorded', async ({ page }) => {
 })
 
 test('an action that leaves the clash gets no credit for a later change', async ({ page }) => {
-  const cleared = await openWithClash(page)
+  const sentEvents = await openWithClash(page)
 
   await page.getByTitle('Next section').click()
   await expect(cartCard(page, 'ACCT1001')).toContainText('B-LEC')
@@ -220,5 +220,17 @@ test('an action that leaves the clash gets no credit for a later change', async 
 
   await putInCart(page, '1001', 'C-LEC (3)')
   await expect(clashWarning(page)).toBeHidden()
-  await expect.poll(cleared).toEqual([{ method: 'cart_replacement' }])
+  await expect.poll(() => sentEvents('conflict_cleared')).toEqual([{ method: 'cart_replacement' }])
+})
+
+test('replacing a course already in the cart is marked as an update', async ({ page }) => {
+  const sentEvents = await openWithClash(page)
+  await putInCart(page, '1001', 'C-LEC (3)')
+  await expect
+    .poll(() => sentEvents('course_added'))
+    .toMatchObject([
+      { course: 'ACCT1001', is_update: false },
+      { course: 'ACCT1002', is_update: false },
+      { course: 'ACCT1001', is_update: true },
+    ])
 })
