@@ -11,10 +11,18 @@
 import posthog from 'posthog-js'
 import type { UserFilterKey } from '@/lib/courseFilters'
 
+declare global {
+  interface Window {
+    // Only browser tests set this, to see what the app sends (see e2e/helpers/analytics.ts).
+    recordAnalyticsEvent?: (event: string, properties?: Record<string, unknown>) => void
+  }
+}
+
 // Simple tracking helper using direct PostHog import
 const track = (event: string, properties?: Record<string, unknown>) => {
   if (typeof window !== 'undefined') {
     posthog.capture(event, properties)
+    window.recordAnalyticsEvent?.(event, properties)
   }
 }
 
@@ -45,8 +53,14 @@ export const analytics = {
 
   // Track search effectiveness → informs discovery method priority (search vs browse)
   // Key question: What result count range leads to successful course selection?
-  searchUsed: (resultsCount: number) => {
-    track('search_used', { results_count: resultsCount })
+  // One per finished search. Replaces `search_used`, which counted one search several times.
+  // The text itself is never sent, only whether it looks like a course code (has a digit).
+  searchCompleted: (text: string, resultsCount: number, hasOtherFilters: boolean) => {
+    track('search_completed', {
+      results_count: resultsCount,
+      query_kind: /\d/.test(text) ? 'code' : 'text',
+      has_other_filters: hasOtherFilters,
+    })
   },
 
   // Track shuffle usage → validates course discovery encouragement feature
