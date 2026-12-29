@@ -199,6 +199,12 @@ test('the action that clears a clash is recorded', async ({ page }) => {
   await cartCard(page, 'ACCT1002').getByTitle('Remove course').click()
   await expect(clashWarning(page)).toBeHidden()
 
+  // Without a clash, the same actions clear nothing.
+  await page.getByTitle('Next section').click()
+  await expect(cartCard(page, 'ACCT1001')).toContainText('C-LEC')
+  await cartCard(page, 'ACCT1001').getByTitle('Remove course').click()
+  await expect(cartCard(page, 'ACCT1001')).toHaveCount(0)
+
   await expect
     .poll(() => sentEvents('conflict_cleared'))
     .toEqual([
