@@ -155,7 +155,7 @@ export const analytics = {
   // Track term switches → reveals active planning behavior patterns
   // Key questions: How often do users actively switch between terms?
   // Key decisions: Focus on current term UX vs multi-semester planning features?
-  // Only switches: the term the page opens on isn't sent.
+  // Sent on every pick from the term menu, even the term already showing. Opening the page sends nothing.
   termAccessed: (termName: string) => {
     track('term_accessed', { term: termName })
   },
