@@ -16,15 +16,15 @@
     "check:source-maps": "node scripts/check-source-map-build.mts"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.4",
+    "@radix-ui/react-slot": "^1.5.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "ics": "^3.13.3",
+    "ics": "^3.14.1",
     "lucide-react": "^1.96.0",
     "modern-screenshot": "^4.7.0",
     "moment-timezone": "^0.6.6",
     "next": "^16.5.3",
-    "posthog-js": "^1.467.8",
+    "posthog-js": "^1.467.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
@@ -32,7 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@playwright/test": "^1.66.1",
     "@posthog/nextjs-config": "^2.0.1",
     "@tailwindcss/postcss": "^4",
