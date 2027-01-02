@@ -27,7 +27,7 @@ After navigation or reload, use `expectEmptyCatalogLoaded(page)` for empty fixtu
 
 `setFixedTime()` fixes the date but leaves timers running, so it does not prevent expiry races.
 
-Don't race animations: CI's WebKit can stall for seconds. To check one mid-way, start and pause it in the same `evaluate`.
+Don't race animations. To check one mid-way, start and pause it in the same `evaluate`.
 
 If the keyboard tests fail on your Mac, turn on **Keyboard navigation** in System Settings → Keyboard. Without it, Tab skips buttons in WebKit.
 
