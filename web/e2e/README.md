@@ -29,4 +29,6 @@ After navigation or reload, use `expectEmptyCatalogLoaded(page)` for empty fixtu
 
 Don't race animations: CI's WebKit can stall for seconds. To check one mid-way, start and pause it in the same `evaluate`.
 
+If the keyboard tests fail on your Mac, turn on **Keyboard navigation** in System Settings → Keyboard. Without it, Tab skips buttons in WebKit.
+
 Note: Playwright's WebKit is not real Safari.app and does not reproduce every Safari-specific rendering quirk. For those, test in real Safari (`safaridriver`) or a device cloud.

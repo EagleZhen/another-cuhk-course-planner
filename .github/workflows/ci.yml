@@ -144,6 +144,11 @@ jobs:
       # Cached binaries still need the runner's system dependencies.
       - run: npx playwright install --with-deps ${{ matrix.browser }}
 
+      # Without this, Tab skips buttons in WebKit.
+      - name: Turn on keyboard navigation
+        if: runner.os == 'macOS'
+        run: defaults write -g AppleKeyboardUIMode -int 2
+
       - run: npx playwright test --project=${{ matrix.browser }}
 
       - if: ${{ !cancelled() }}
