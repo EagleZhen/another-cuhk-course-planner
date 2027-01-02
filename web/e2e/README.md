@@ -13,7 +13,7 @@ PLAYWRIGHT_PRODUCTION=1 npx playwright test
 
 Production mode requires port 3000 to be free; server reuse could silently test the wrong app.
 
-CI runs on PRs and pushes to main. Chromium uses `npm run check:source-maps` to cover PostHog build processing; WebKit uses the ordinary `npm run build`. Each tests its resulting export.
+CI runs on PRs and pushes to main: Chromium on Linux, WebKit on macOS. Chromium uses `npm run check:source-maps` to cover PostHog build processing; WebKit uses the ordinary `npm run build`. Each tests its resulting export.
 
 Retries stay off to keep intermittent failures visible. Extract `playwright-results-<browser>`, then run `npx playwright show-report <download-dir>/playwright-report` to inspect a failure and its trace.
 
@@ -27,6 +27,8 @@ After navigation or reload, use `expectEmptyCatalogLoaded(page)` for empty fixtu
 
 `setFixedTime()` fixes the date but leaves timers running, so it does not prevent expiry races.
 
-Don't race animations: CI's WebKit can stall for seconds. To check one mid-way, start and pause it in the same `evaluate`.
+Don't race animations. To check one mid-way, start and pause it in the same `evaluate`.
+
+If the keyboard tests fail on your Mac, turn on **Keyboard navigation** in System Settings → Keyboard. Without it, Tab skips buttons in WebKit.
 
 Note: Playwright's WebKit is not real Safari.app and does not reproduce every Safari-specific rendering quirk. For those, test in real Safari (`safaridriver`) or a device cloud.

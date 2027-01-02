@@ -87,15 +87,7 @@ async function expectSummaryFits(summary: Locator) {
 }
 
 for (const width of [375, 1280]) {
-  test(`keeps grouped filters readable and removable at ${width}px`, async ({
-    page,
-    browserName,
-  }) => {
-    // TODO(#413): drop once e2e skips drop-shadow painting, the real cost here.
-    test.slow(
-      browserName === 'webkit',
-      'The long filter-selection workflow exceeds the default budget in CI WebKit'
-    )
+  test(`keeps grouped filters readable and removable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await openCatalog(page)
     const catalog = page.locator('[data-course-search]')

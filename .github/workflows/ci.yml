@@ -92,12 +92,17 @@ jobs:
   # pure logic, so component wiring reaches main green without this.
   e2e:
     name: web (e2e, ${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        include:
+          - browser: chromium
+            os: ubuntu-latest
+          # On Linux, WebKit draws so slowly that tests time out.
+          - browser: webkit
+            os: macos-latest
     defaults:
       run:
         working-directory: web
@@ -130,11 +135,18 @@ jobs:
 
       - uses: actions/cache@v6
         with:
-          path: ~/.cache/ms-playwright
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
           key: playwright-${{ steps.playwright.outputs.image }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
 
       # Cached binaries still need the runner's system dependencies.
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      # Without this, Tab skips buttons in WebKit.
+      - name: Turn on keyboard navigation
+        if: runner.os == 'macOS'
+        run: defaults write -g AppleKeyboardUIMode -int 2
 
       - run: npx playwright test --project=${{ matrix.browser }}
 
