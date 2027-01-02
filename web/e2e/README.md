@@ -13,7 +13,7 @@ PLAYWRIGHT_PRODUCTION=1 npx playwright test
 
 Production mode requires port 3000 to be free; server reuse could silently test the wrong app.
 
-CI runs on PRs and pushes to main. Chromium uses `npm run check:source-maps` to cover PostHog build processing; WebKit uses the ordinary `npm run build`. Each tests its resulting export.
+CI runs on PRs and pushes to main: Chromium on Linux, and WebKit on macOS, where it is closest to Safari. Chromium uses `npm run check:source-maps` to cover PostHog build processing; WebKit uses the ordinary `npm run build`. Each tests its resulting export.
 
 Retries stay off to keep intermittent failures visible. Extract `playwright-results-<browser>`, then run `npx playwright show-report <download-dir>/playwright-report` to inspect a failure and its trace.
 
