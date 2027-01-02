@@ -100,7 +100,7 @@ jobs:
         include:
           - browser: chromium
             os: ubuntu-latest
-          # WebKit stands in for Safari, and Playwright's macOS build is the closest to it.
+          # On Linux, WebKit draws so slowly that tests time out.
           - browser: webkit
             os: macos-latest
     defaults:
@@ -135,7 +135,6 @@ jobs:
 
       - uses: actions/cache@v6
         with:
-          # Linux, then macOS.
           path: |
             ~/.cache/ms-playwright
             ~/Library/Caches/ms-playwright
