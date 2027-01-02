@@ -21,7 +21,8 @@ declare global {
 // Simple tracking helper using direct PostHog import
 const track = (event: string, properties?: Record<string, unknown>) => {
   if (typeof window !== 'undefined') {
-    posthog.capture(event, properties)
+    // Without a key PostHog never starts, and capture() would log an error.
+    if (posthog.__loaded) posthog.capture(event, properties)
     window.recordAnalyticsEvent?.(event, properties)
   }
 }
