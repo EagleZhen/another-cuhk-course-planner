@@ -7,9 +7,9 @@ on:
   push:
     branches: [main]
 
-# A new push supersedes the previous run for the same ref.
+# A new push to a PR cancels its previous run. Commits on main each finish.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 permissions:
