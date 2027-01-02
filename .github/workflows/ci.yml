@@ -99,7 +99,7 @@ jobs:
       matrix:
         include:
           - browser: chromium
-            os: ubuntu-latest
+            os: macos-latest
           # On Linux, WebKit draws so slowly that tests time out.
           - browser: webkit
             os: macos-latest
